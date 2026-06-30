@@ -1,0 +1,214 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#shop h2 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 2rem;
+}
+
+/* The Grid Layout */
+.grid {
+    display: grid;
+    /* This creates 4 columns. On small screens, it adjusts automatically */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Product Cards */
+.card {
+    background: #4e4141;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Keeps button at bottom */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Image Styling - Fixing the uneven heights */
+.card img {
+    width: 100%;
+    height: 180px; /* Forces all images to the same height */
+    object-fit: contain; /* Prevents stretching */
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #444;
+    margin: 10px 0;
+}
+
+/* Button Styling */
+.order-btn {
+    background-color: #e4a74b; /* Professional Blue */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.order-btn:hover {
+    background-color: #0056b3;
+}
+
+.pickup-form {
+    display: none;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    color: white;
+}
+
+.pickup-form h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.pickup-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pickup-form input, .pickup-form select {
+    padding: 12px;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.pickup-form input::placeholder, .pickup-form select {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.pickup-form select option {
+    color: #000;
+}
+
+.input-label {
+    font-size: 0.95rem;
+    color: #f8f8f8;
+    font-weight: 600;
+    margin-bottom: -8px;
+}
+.pickup-form button {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.pickup-form button:hover {
+    background-color: #ff5252;
+}
+
+#pickupResult p {
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.pickup-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.pickup-btn:hover {
+    background-color: #45a049;
+}
+
+#pickupResult {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#pickupResult .success {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+#pickupResult .error {
+    color: #f44336;
+    font-weight: bold;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: auto;
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    flex-direction: column;
+    text-align: center;
+}
+
+.footer-info p {
+    margin: 5px 0;
+}
+
+.footer-social {
+    margin-top: 10px;
+}
+
+.footer-social img {
+    margin: 0 10px;
+}

@@ -1,0 +1,167 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar Layout */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.1px;
+    background: #fff;
+    border-bottom: 3px solid #0056b3; /* The blue top bar accent */
+     margin: 0 10px;
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+    font-size: 14px;
+}
+.nav-links a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #31df88;
+    font-weight: bold;
+    height: 40px;
+    text-align: justify;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease; /* Smooth transition for hover */
+}
+
+.nav-links a:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+    color: #28b46d;
+}
+
+/* Button Styles */
+.btn-orange {
+    background-color: #ff5a00;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-blue {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    margin-right: 5px;
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(31, 30, 30, 0.3), rgba(255,255,255,0.3)), 
+                url('yoo.png') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2)
+
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.hero-btns button {
+    margin: 0 10px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+.site-footer {
+    margin-top: auto;
+    background: #f7afaf;
+    color: white;
+    padding: 25px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-direction: column;
+    text-align: center;
+}
+
+.footer-info p {
+    margin: 5px 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Social Media Section */
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.footer-social span {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.footer-social img {
+    width: 30px;  /* Control icon size */
+    height: 30px;
+    transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+/* Hover Effect: Icon grows slightly when touched */
+.footer-social img:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+/* Mobile Responsive: Stacks them vertically on small screens */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}
+
+.logout-btn {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    font-size: 14px;
+}

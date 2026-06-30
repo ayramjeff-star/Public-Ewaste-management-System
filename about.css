@@ -1,0 +1,147 @@
+/* General Page Styling */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f7f4 0%, #d9e8e0 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.about-container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #2d5a27; /* Deep green */
+    margin-bottom: 30px;
+}
+
+/* Flexbox Wrapper for the two boxes */
+.content-wrapper {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows stacking on mobile */
+    margin-bottom: 40px;
+}
+
+/* Individual Box Styling */
+.info-box {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 30px;
+    flex: 1; /* Makes them equal width */
+    min-width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border-top: 5px solid #4CAF50; /* Green accent top border */
+    transition: transform 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-5px); /* Slight lift effect */
+}
+
+.info-box h2 {
+    color: #2d5a27;
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+.info-box p {
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Footer & Socials */
+footer {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.socials {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Placeholder for your icons */
+.socials img {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.socials img:hover {
+    opacity: 0.7;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: auto;
+    background: #f7afaf;
+    color: white;
+    padding: 25px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-direction: column;
+    text-align: center;
+}
+
+.footer-info p {
+    margin: 5px 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Social Media Section */
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.footer-social span {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.footer-social img {
+    width: 30px;  /* Control icon size */
+    height: 30px;
+    transition: transform 0.3s ease; /* Smooth hover effect */
+}
+
+/* Hover Effect: Icon grows slightly when touched */
+.footer-social img:hover {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+/* Mobile Responsive: Stacks them vertically on small screens */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+}

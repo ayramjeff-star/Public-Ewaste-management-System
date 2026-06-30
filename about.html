@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Master E-Waste Collections</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --accent-green: #31df88;
+      --accent-hover: #22c55e;
+      --accent-blue: #3b82f6;
+      --accent-red: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background-color: var(--bg-secondary);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-green);
+    }
+
+    .user-info-bar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-tag {
+      background: rgba(49, 223, 136, 0.15);
+      color: var(--accent-green);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-logout {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--text-muted);
+      padding: 6px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .about-section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    .content-wrapper {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .info-box {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 30px;
+      flex: 1;
+      min-width: 320px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      text-align: left;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+
+    .info-box:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-green);
+    }
+
+    .info-box h2 {
+      color: var(--accent-green);
+      margin-top: 0;
+      font-size: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    .info-box p {
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .info-box ul {
+      color: var(--text-muted);
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    .site-footer {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 25px 0;
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .footer-social img {
+      width: 30px;
+      height: 30px;
+      transition: transform 0.3s;
+    }
+
+    .footer-social img:hover {
+      transform: scale(1.2);
+    }
+
+    /* Switch styles */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--bg-tertiary, #cbd5e1);
+      transition: .4s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: var(--accent-green);
+    }
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* Light Theme overrides */
+    body.light-theme {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body.light-theme .info-box {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+
+    body.light-theme .btn-logout {
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+
+    body.light-theme .btn-logout:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+  </style>
+  <script>
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-theme');
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="logo.png" alt="Master E-Waste" width="100px" height="60px" style="object-fit: contain;"></a>
+    </div>
+    <div class="nav-links">
+      <a href="about.html" class="active">About Us</a>
+      <a href="#" id="nav-dashboard" style="display:none;">Dashboard</a>
+      <a href="login.html" id="nav-login" style="display:none;">Login</a>
+      <a href="signup.html" id="nav-signup" style="display:none;">Sign Up</a>
+    </div>
+    <div class="user-info-bar" id="user-bar" style="display:none;">
+      <span class="user-tag" id="user-tag-role">User</span>
+      <button class="btn-logout" id="settings-btn" style="margin-right: 10px;">Settings</button>
+      <button class="btn-logout" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <section class="about-section">
+    <h1>About Us</h1>
+    <p class="subtitle">Providing sustainable e-waste logistics and delivery services for responsible recycling.</p>
+    
+    <div class="content-wrapper">
+      <div class="info-box">
+        <h2>Recycling Partners</h2>
+        <p>We work closely with leading recycling entities and fabricators in Uganda to safely process electronics, reduce landfills, and extract valuable reuse components:</p>
+        <ul>
+          <li>Mukwano House of Plastics</li>
+          <li>Nile Fabricators</li>
+          <li>Uganda Green Recycling Initiatives</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h2>Contact Details</h2>
+        <p>Do you have inquiries, bulk e-waste pickup requests, or partnerships proposals? Reach out to us:</p>
+        <p><strong>Email:</strong> support@master-ewaste.com</p>
+        <p><strong>Phone:</strong> +256 700 000000</p>
+        <p><strong>HQ Office:</strong> Kampala, Uganda</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <p>&copy; 2026 Master E-Waste Collections. All Rights Reserved.</p>
+        <p>Proudly Serving Your Community.</p>
+      </div>
+      <div class="footer-social">
+        <a href="https://facebook.com" target="_blank"><img src="facebook.png" alt="Facebook" style="width: 40px; height: 25px; object-fit: contain;"></a>
+        <a href="https://instagram.com" target="_blank"><img src="instagram.png" alt="Instagram" style="width: 40px; height: 40px; object-fit: contain;"></a>
+        <a href="https://twitter.com" target="_blank"><img src="twitter.png" alt="Twitter" style="width: 40px; height: 40px; object-fit: contain;"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px; width: 400px; text-align: left; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+      <h3 style="margin-top: 0; margin-bottom: 20px; font-size: 1.4rem; color: var(--text-main);">User Settings</h3>
+      
+      <div style="margin-bottom: 15px;">
+        <label style="display:block; font-size:0.85rem; color: var(--text-muted); margin-bottom: 4px;">Full Name</label>
+        <div id="settings-name" style="font-weight: 600; font-size: 1.1rem; color: var(--text-main);">--</div>
+      </div>
+      
+      <div style="margin-bottom: 25px;">
+        <label style="display:block; font-size:0.85rem; color: var(--text-muted); margin-bottom: 4px;">Email Address</label>
+        <div id="settings-email" style="font-weight: 600; font-size: 1.1rem; color: var(--text-main);">--</div>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 30px;">
+        <span style="font-weight: 600; color: var(--text-main);">Light Theme</span>
+        <label class="switch">
+          <input type="checkbox" id="theme-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      
+      <button id="close-settings-btn" class="btn-logout" style="background: var(--accent-green); color: var(--bg-primary); width: 100%; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">Save & Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const userLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+        const navDashboardLink = document.getElementById('nav-dashboard');
+        const loginBtn = document.getElementById('nav-login');
+        const signupBtn = document.getElementById('nav-signup');
+        const userBar = document.getElementById('user-bar');
+        const settingsBtn = document.getElementById('settings-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        if (userLoggedIn) {
+            let userData = {};
+            try {
+                userData = JSON.parse(localStorage.getItem('userData')) || {};
+            } catch(e) {}
+            
+            // Set dynamic dashboard routing link based on role
+            const role = userData.role || 'user';
+            if (role === 'admin') {
+                navDashboardLink.href = 'admin.html';
+                navDashboardLink.textContent = 'Command Center';
+                document.getElementById('user-tag-role').textContent = 'Admin';
+            } else if (role === 'driver') {
+                navDashboardLink.href = 'driver.html';
+                navDashboardLink.textContent = 'Driver Console';
+                document.getElementById('user-tag-role').textContent = 'Driver';
+            } else {
+                navDashboardLink.href = 'pickups.html';
+                navDashboardLink.textContent = 'Schedule Pickup';
+                document.getElementById('user-tag-role').textContent = 'Customer';
+            }
+            
+            navDashboardLink.style.display = 'inline-block';
+            if (loginBtn) loginBtn.style.display = 'none';
+            if (signupBtn) signupBtn.style.display = 'none';
+            if (userBar) userBar.style.display = 'flex';
+        } else {
+            if (navDashboardLink) navDashboardLink.style.display = 'none';
+            if (loginBtn) loginBtn.style.display = 'inline-block';
+            if (signupBtn) signupBtn.style.display = 'inline-block';
+            if (userBar) userBar.style.display = 'none';
+        }
+
+        // Settings modal listeners
+        const settingsModal = document.getElementById('settings-modal');
+        const closeSettingsBtn = document.getElementById('close-settings-btn');
+        const themeToggle = document.getElementById('theme-toggle');
+
+        if (settingsBtn) {
+            settingsBtn.addEventListener('click', () => {
+                let userData = {};
+                try {
+                    userData = JSON.parse(localStorage.getItem('userData')) || {};
+                } catch(e) {}
+                const settingsName = document.getElementById('settings-name');
+                if (settingsName) settingsName.textContent = userData.name || '--';
+                const settingsEmail = document.getElementById('settings-email');
+                if (settingsEmail) settingsEmail.textContent = userData.email || '--';
+                themeToggle.checked = document.body.classList.contains('light-theme');
+                settingsModal.style.display = 'flex';
+            });
+        }
+
+        if (closeSettingsBtn) {
+            closeSettingsBtn.addEventListener('click', () => {
+                const isLightTheme = themeToggle.checked;
+                if (isLightTheme) {
+                    document.body.classList.add('light-theme');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.body.classList.remove('light-theme');
+                    localStorage.setItem('theme', 'dark');
+                }
+                settingsModal.style.display = 'none';
+            });
+        }
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async () => {
+                try {
+                    await fetch('/api/auth', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'logout' })
+                    });
+                } catch(e) {}
+                localStorage.removeItem('userLoggedIn');
+                localStorage.removeItem('userData');
+                window.location.href = 'login.html';
+            });
+        }
+    });
+  </script>
+</body>
+</html>

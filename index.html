@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master E Waste Collections</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="logo.png" alt="Master E Waste Collections" width="150px" height="100px">
+    </div>
+    <nav class="nav-links">
+      <a href="pickups.html" id="nav-order" style="display:none;">ORDER</a>
+      <a href="about.html" id="nav-about" style="display:none;">ABOUT US</a>
+      <a href="login.html" id="nav-login">LOGIN</a>
+      <span id="user-display" style="display:none; color: #31df88; font-weight: bold; margin-left: 20px;"></span>
+      <button id="logout-btn" class="logout-btn" style="display:none; margin-left: 10px;">Logout</button>
+    </nav>
+  </header>
+  
+  <section class="hero" id="hero-section" style="display:none;">
+    <div class="hero-content">
+      <h1>Master E Waste Collections</h1>
+      <p>Proudly serving your community</p>
+      <div class="hero-btns">
+        <button class="btn-blue" type="button">YOU ARE WELCOME</button>
+      </div>
+    </div>
+  </section>
+  
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <p>&copy; 2026 Master E Waste Collections. All Rights Reserved.</p>
+        <p>Proudly Serving Your Community.</p>
+      </div>
+      <div class="footer-social">
+        <span>Follow Us:</span>
+        <a href="https://facebook.com" target="_blank">
+          <img src="facebook.png" alt="Facebook" width="40px" height="25px">
+        </a>
+        <a href="https://instagram.com" target="_blank">
+          <img src="instagram.png" alt="Instagram" width="40px">
+        </a>
+        <a href="https://twitter.com" target="_blank">
+          <img src="twitter.png" alt="Twitter" width="40px">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const userLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+
+        if (userLoggedIn) {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            const role = userData.role || 'user';
+            
+            if (role === 'admin') {
+                window.location.href = 'admin.html';
+            } else if (role === 'driver') {
+                window.location.href = 'driver.html';
+            } else {
+                window.location.href = 'pickups.html';
+            }
+        } else {
+            window.location.href = 'login.html';
+        }
+    });
+  </script>
+</body>
+</html>

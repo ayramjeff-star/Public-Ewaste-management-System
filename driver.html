@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Dispatch Portal - Master E-Waste Collections</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --accent-green: #31df88;
+      --accent-blue: #3b82f6;
+      --accent-red: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background-color: var(--bg-secondary);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .driver-tag {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-blue);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-logout {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--text-muted);
+      padding: 6px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .btn-logout:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+      background: rgba(239, 68, 68, 0.05);
+    }
+    .main-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+    .duty-status-card {
+      text-align: center;
+    }
+    .status-indicator {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .status-indicator.online {
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    .switch-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--bg-tertiary);
+      transition: .4s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: var(--accent-green);
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    .vehicle-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+    .jobs-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .jobs-section h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+    }
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .job-card {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .job-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .job-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .job-details h4 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+    .job-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .job-address {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border-left: 3px solid var(--accent-green);
+    }
+    .map-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .map-link:hover {
+      text-decoration: underline;
+    }
+    .btn-action {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-accept {
+      background: var(--accent-green);
+      color: var(--bg-primary);
+    }
+    .btn-accept:hover {
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(49, 223, 136, 0.3);
+    }
+    .btn-complete {
+      background: var(--accent-blue);
+      color: white;
+    }
+    .btn-complete:hover {
+      background: #2563eb;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+    }
+    .log-panel {
+      font-family: monospace;
+      font-size: 0.85rem;
+      max-height: 200px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .log-entry {
+      margin-bottom: 6px;
+    }
+    .log-time {
+      color: var(--accent-blue);
+    }
+    .empty-msg {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.01);
+      border-radius: 8px;
+      border: 1px dashed rgba(255, 255, 255, 0.05);
+    }
+
+    /* Light Theme variables & styles */
+    body.light-theme {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+    body.light-theme .panel {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+    body.light-theme .job-card {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+    }
+    body.light-theme .job-card:hover {
+      background: #f8fafc;
+    }
+    body.light-theme .job-address {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    body.light-theme .vehicle-badge {
+      background: rgba(0, 0, 0, 0.05);
+      border-color: rgba(0, 0, 0, 0.1);
+      color: #0f172a;
+    }
+    body.light-theme .log-panel {
+      background: rgba(0, 0, 0, 0.05);
+      color: #0f172a;
+    }
+    body.light-theme .btn-logout {
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+    body.light-theme .btn-logout:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+  </style>
+</head>
+<body>
+  <!-- Check Auth Redirect -->
+  <script>
+    try {
+        const authData = localStorage.getItem('userData');
+        const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+        if (!isLoggedIn || !authData) {
+            window.location.href = 'login.html';
+        } else {
+            const user = JSON.parse(authData);
+            if (user.role !== 'driver') {
+                window.location.href = 'index.html';
+            }
+        }
+    } catch(e) {
+        console.error("Auth check redirect failed:", e);
+        window.location.href = 'login.html';
+    }
+  </script>
+
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="logo.png" alt="Master E-Waste" width="100px" height="60px" style="object-fit: contain;"></a>
+    </div>
+    <div style="display: flex; gap: 20px; align-items: center;">
+      <a href="driver.html" style="color: var(--text-main); text-decoration: none; font-weight: 600;">Driver Console</a>
+      <a href="about.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600; transition: color 0.3s;" onmouseover="this.style.color='var(--accent-green)'" onmouseout="this.style.color='var(--text-muted)'">About Us</a>
+    </div>
+    <div class="user-info-bar">
+      <span id="driver-name-display" class="driver-tag">Driver Dashboard</span>
+      <button class="btn-logout" id="settings-btn" style="margin-right: 10px;">Settings</button>
+      <button class="btn-logout" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="sidebar">
+      <!-- Duty Switch Panel -->
+      <div class="panel duty-status-card">
+        <h3>Duty Console</h3>
+        <div class="vehicle-badge" id="vehicle-badge-display">Vehicle: --</div>
+        
+        <div class="switch-container">
+          <span class="status-indicator" id="status-indicator"></span>
+          <span id="duty-text" style="font-weight: 600;">Offline</span>
+          <label class="switch">
+            <input type="checkbox" id="duty-switch">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Real-Time Activity Log -->
+      <div class="panel">
+        <h3>Activity Log</h3>
+        <div class="log-panel" id="log-panel">
+          <div class="log-entry"><span class="log-time">[System]</span> Initializing console...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="jobs-container">
+      <!-- My Active Jobs -->
+      <div class="panel jobs-section">
+        <h2>My Active Pickups</h2>
+        <div class="job-list" id="active-jobs-list">
+          <div class="empty-msg">No active pickup assignments. Toggle online to receive new requests.</div>
+        </div>
+      </div>
+
+      <!-- Available Jobs -->
+      <div class="panel jobs-section">
+        <h2>Available Dispatch Requests (Real-Time)</h2>
+        <div class="job-list" id="available-jobs-list">
+          <div class="empty-msg">Go online to receive matching dispatch requests.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let driverData = {};
+    try {
+        driverData = JSON.parse(localStorage.getItem('userData')) || {};
+    } catch(e) {
+        console.error("Error parsing userData from localStorage", e);
+    }
+    let sseSource = null;
+    let knownJobs = new Set();
+
+    // Audio context helper for micro-beep notifications
+    function playBeep() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(800, ctx.currentTime);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.15);
+        } catch(e) {
+            console.log("Audio play blocked or unsupported:", e);
+        }
+    }
+
+    function addLog(message) {
+        const logPanel = document.getElementById('log-panel');
+        const time = new Date().toLocaleTimeString();
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `<span class="log-time">[${time}]</span> ${message}`;
+        logPanel.appendChild(entry);
+        logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Apply theme on load
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+        }
+
+        // Render driver name & vehicle badge safely
+        const driverNameDisplay = document.getElementById('driver-name-display');
+        if (driverNameDisplay) {
+            driverNameDisplay.textContent = `Driver: ${driverData.name || ''}`;
+        }
+        const vehicleBadgeDisplay = document.getElementById('vehicle-badge-display');
+        if (vehicleBadgeDisplay) {
+            vehicleBadgeDisplay.textContent = `Vehicle: ${driverData.vehicle_type || ''}`;
+        }
+
+        const dutySwitch = document.getElementById('duty-switch');
+        const statusIndicator = document.getElementById('status-indicator');
+        const dutyText = document.getElementById('duty-text');
+
+        // Set status from database or fallback to offline
+        const initialActive = (driverData.driver_status === 'active');
+        dutySwitch.checked = initialActive;
+        updateDutyUI(initialActive);
+
+        if (initialActive) {
+            startPolling();
+        }
+
+        // Settings modal listeners
+        const settingsBtn = document.getElementById('settings-btn');
+        const settingsModal = document.getElementById('settings-modal');
+        const closeSettingsBtn = document.getElementById('close-settings-btn');
+        const themeToggle = document.getElementById('theme-toggle');
+
+        if (settingsBtn) {
+            settingsBtn.addEventListener('click', () => {
+                if (localStorage.getItem('userLoggedIn') === 'true') {
+                    const userData = JSON.parse(localStorage.getItem('userData'));
+                    document.getElementById('settings-name').textContent = userData.name || '--';
+                    document.getElementById('settings-email').textContent = userData.email || '--';
+                }
+                themeToggle.checked = document.body.classList.contains('light-theme');
+                settingsModal.style.display = 'flex';
+            });
+        }
+
+        if (closeSettingsBtn) {
+            closeSettingsBtn.addEventListener('click', () => {
+                const isLightTheme = themeToggle.checked;
+                if (isLightTheme) {
+                    document.body.classList.add('light-theme');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.body.classList.remove('light-theme');
+                    localStorage.setItem('theme', 'dark');
+                }
+                settingsModal.style.display = 'none';
+            });
+        }
+
+        // Handle toggle status
+        dutySwitch.addEventListener('change', async () => {
+            const isOnline = dutySwitch.checked;
+            updateDutyUI(isOnline);
+            
+            try {
+                const response = await fetch('/api/driver?action=toggle_status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        status: isOnline ? 'active' : 'inactive',
+                        driver_id: driverData.id,
+                        role: driverData.role
+                    })
+                });
+                const res = await response.json();
+                
+                if (res.success) {
+                    addLog(isOnline ? "Status set to ONLINE. Connecting dispatch..." : "Status set to OFFLINE. Disconnected.");
+                    driverData.driver_status = isOnline ? 'active' : 'inactive';
+                    localStorage.setItem('userData', JSON.stringify(driverData));
+                    
+                    if (isOnline) {
+                        startPolling();
+                    } else {
+                        stopPolling();
+                        clearLists();
+                    }
+                } else {
+                    addLog(`Error changing status: ${res.message}`);
+                    dutySwitch.checked = !isOnline;
+                    updateDutyUI(!isOnline);
+                }
+            } catch(e) {
+                addLog("Network connection error updating status.");
+                dutySwitch.checked = !isOnline;
+                updateDutyUI(!isOnline);
+            }
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            try {
+                await fetch('/api/auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'logout' })
+                });
+            } catch(e) {}
+            localStorage.removeItem('userLoggedIn');
+            localStorage.removeItem('userData');
+            window.location.href = 'login.html';
+        });
+    });
+
+    function updateDutyUI(isOnline) {
+        const indicator = document.getElementById('status-indicator');
+        const dutyText = document.getElementById('duty-text');
+        
+        if (isOnline) {
+            indicator.className = 'status-indicator online';
+            dutyText.textContent = "Online / Active";
+            dutyText.style.color = "var(--accent-green)";
+        } else {
+            indicator.className = 'status-indicator';
+            dutyText.textContent = "Offline";
+            dutyText.style.color = "var(--text-muted)";
+        }
+    }
+
+    function clearLists() {
+        document.getElementById('available-jobs-list').innerHTML = '<div class="empty-msg">Go online to receive matching dispatch requests.</div>';
+        document.getElementById('active-jobs-list').innerHTML = '<div class="empty-msg">No active pickup assignments. Toggle online to receive new requests.</div>';
+        knownJobs.clear();
+    }
+
+    let pollingInterval = null;
+
+    function startPolling() {
+        if (pollingInterval) {
+            clearInterval(pollingInterval);
+        }
+
+        const fetchJobs = async () => {
+            try {
+                const vehicleType = encodeURIComponent(driverData.vehicle_type);
+                const response = await fetch(`/api/driver?action=get_bookings&vehicle_type=${vehicleType}&driver_id=${driverData.id}&role=${driverData.role}`);
+                const data = await response.json();
+                renderJobs(data.pending, data.accepted);
+            } catch(e) {
+                console.error("Error polling bookings:", e);
+            }
+        };
+
+        fetchJobs();
+        pollingInterval = setInterval(fetchJobs, 2000);
+        addLog("Connected to Dispatch channel.");
+    }
+
+    function stopPolling() {
+        if (pollingInterval) {
+            clearInterval(pollingInterval);
+            pollingInterval = null;
+        }
+        addLog("Disconnected dispatch stream.");
+    }
+
+    function renderJobs(pendingJobs, activeJobs) {
+        const pendingContainer = document.getElementById('available-jobs-list');
+        const activeContainer = document.getElementById('active-jobs-list');
+        
+        // RENDER AVAILABLE JOBS
+        if (!pendingJobs || pendingJobs.length === 0) {
+            pendingContainer.innerHTML = '<div class="empty-msg">No available e-waste pickups matching your vehicle type.</div>';
+        } else {
+            pendingContainer.innerHTML = '';
+            let newJobDetected = false;
+
+            pendingJobs.forEach(job => {
+                // If we see a new job ID not in our known list, play beep sound!
+                if (!knownJobs.has(job.id)) {
+                    knownJobs.add(job.id);
+                    newJobDetected = true;
+                    addLog(`NEW booking request #${job.id} for ${job.waste_type} detected!`);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                card.innerHTML = `
+                    <div class="job-details">
+                        <h4>${job.waste_type} Pickup</h4>
+                        <div class="job-meta">
+                            <span>Client: <strong>${job.name}</strong></span> | 
+                            <span>Phone: <strong>${job.phone}</strong></span> | 
+                            <span>Date: <strong>${job.booking_date}</strong></span>
+                        </div>
+                        <div class="job-address">${job.address}</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${job.latitude},${job.longitude}" target="_blank" class="map-link">
+                                &#128205; View on Maps (${parseFloat(job.latitude).toFixed(6)}, ${parseFloat(job.longitude).toFixed(6)})
+                            </a>
+                    </div>
+                    <div>
+                        <button class="btn-action btn-accept" onclick="acceptBooking(${job.id})">Accept Job</button>
+                    </div>
+                `;
+                pendingContainer.appendChild(card);
+            });
+
+            if (newJobDetected) {
+                playBeep();
+            }
+        }
+
+        // RENDER ACTIVE JOBS
+        if (!activeJobs || activeJobs.length === 0) {
+            activeContainer.innerHTML = '<div class="empty-msg">No active pickup assignments. Accept bookings below.</div>';
+        } else {
+            activeContainer.innerHTML = '';
+            activeJobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                card.innerHTML = `
+                    <div class="job-details">
+                        <h4>${job.waste_type} Pickup (ASSIGNED)</h4>
+                        <div class="job-meta">
+                            <span>Client: <strong>${job.name}</strong></span> | 
+                            <span>Phone: <strong>${job.phone}</strong></span> | 
+                            <span>Date: <strong>${job.booking_date}</strong></span>
+                        </div>
+                        <div class="job-address">${job.address}</div>
+                        <div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${job.latitude},${job.longitude}" target="_blank" class="map-link">
+                                &#128205; View on Maps
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn-action btn-complete" onclick="completeBooking(${job.id})">Mark Completed</button>
+                    </div>
+                `;
+                activeContainer.appendChild(card);
+            });
+        }
+    }
+
+    async function acceptBooking(bookingId) {
+        addLog(`Attempting to accept booking #${bookingId}...`);
+        try {
+            const response = await fetch('/api/driver?action=accept_booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    booking_id: bookingId,
+                    driver_id: driverData.id,
+                    role: driverData.role
+                })
+            });
+            const res = await response.json();
+            
+            if (res.success) {
+                addLog(`Booking #${bookingId} successfully accepted!`);
+            } else {
+                addLog(`Could not accept booking: ${res.message}`);
+                alert(`Error: ${res.message}`);
+            }
+        } catch(e) {
+            addLog("Network connection error accepting booking.");
+        }
+    }
+
+    async function completeBooking(bookingId) {
+        addLog(`Completing booking #${bookingId}...`);
+        try {
+            const response = await fetch('/api/driver?action=complete_booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    booking_id: bookingId,
+                    driver_id: driverData.id,
+                    role: driverData.role
+                })
+            });
+            const res = await response.json();
+            
+            if (res.success) {
+                addLog(`Booking #${bookingId} marked as completed.`);
+            } else {
+                addLog(`Could not complete booking: ${res.message}`);
+            }
+        } catch(e) {
+            addLog("Network connection error completing booking.");
+        }
+    }
+  </script>
+  <!-- Settings Modal -->
+  <div id="settings-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 30px; width: 400px; text-align: left; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+      <h3 style="margin-top: 0; margin-bottom: 20px; font-size: 1.4rem; color: var(--text-main);">User Settings</h3>
+      
+      <div style="margin-bottom: 15px;">
+        <label style="display:block; font-size:0.85rem; color: var(--text-muted); margin-bottom: 4px;">Full Name</label>
+        <div id="settings-name" style="font-weight: 600; font-size: 1.1rem; color: var(--text-main);">--</div>
+      </div>
+      
+      <div style="margin-bottom: 25px;">
+        <label style="display:block; font-size:0.85rem; color: var(--text-muted); margin-bottom: 4px;">Email Address</label>
+        <div id="settings-email" style="font-weight: 600; font-size: 1.1rem; color: var(--text-main);">--</div>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 30px;">
+        <span style="font-weight: 600; color: var(--text-main);">Light Theme</span>
+        <label class="switch">
+          <input type="checkbox" id="theme-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      
+      <button id="close-settings-btn" class="btn-action btn-complete" style="width: 100%;">Save & Close</button>
+    </div>
+  </div>
+</body>
+</html>

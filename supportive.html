@@ -1,0 +1,132 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTrack Uganda - User Journey</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: url('https://i.imgur.com/YOUR_IMAGE.jpg') no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: rgba(0,0,0,0.7);
+        padding: 20px;
+        border-radius: 10px;
+    }
+    h1 { text-align: center; color: #ff0000; }
+    label { display: block; margin-top: 10px; }
+    input, select, textarea, button {
+        width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: none;
+    }
+    button { background-color: #4CAF50; color: white; cursor: pointer; }
+    button:hover { background-color: #45a049; }.step { display: none; }
+    .step.active { display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>EcoTrack Uganda - Waste Pickup</h1>
+
+    <!-- Step 1: Registration -->
+    <div class="step active" id="step1">
+        <h2>1. Register & Set Profile</h2>
+        <label>Name:</label><input type="text" id="name">
+        <label>Phone:</label><input type="tel" id="phone">
+        <label>Address:</label><input type="text" id="address">
+        <button onclick="nextStep(2)">Next</button>
+    </div>
+
+    <!-- Step 2: Schedule Pickup -->
+    <div class="step" id="step2">
+        <h2>2. Schedule Waste Pickup</h2>
+        <label>Pickup Date:</label><input type="date" id="pickupDate">
+        <label>Pickup Time:</label><input type="time" id="pickupTime">
+        <button onclick="nextStep(3)">Next</button>
+    </div>
+
+    <!-- Step 3: Select Type & Quantity -->
+    <div class="step" id="step3">
+        <h2>3. Select Type & Quantity</h2>
+        <label>Waste Type:</label>
+        <select id="wasteType">
+            <option value="Organic">Organic</option>
+            <option value="Recyclable">Recyclable</option>
+            <option value="Mixed">Mixed</option>
+            <option value="E-Waste">E-Waste</option>
+        </select><label>Quantity (kg):</label><input type="number" id="quantity" min="1">
+        <button onclick="nextStep(4)">Next</button>
+    </div>
+
+    <!-- Step 4: Payment -->
+    <div class="step" id="step4">
+        <h2>4. Payment</h2>
+        <label>Payment Method:</label>
+        <select id="paymentMethod">
+            <option value="MTN">MTN Mobile Money</option>
+            <option value="Airtel">Airtel Money</option>
+            <option value="Card">Visa/Mastercard</option>
+        </select>
+        <button onclick="nextStep(5)">Pay & Next</button>
+    </div>
+
+    <!-- Step 5: Confirmation -->
+    <div class="step" id="step5">
+        <h2>5. Confirmation & Updates</h2>
+        <p id="confirmationText"></p>
+        <button onclick="nextStep(6)">Next</button>
+    </div>
+
+    <!-- Step 6: Feedback -->
+    <div class="step" id="step6">
+        <h2>6. Feedback & Rate Service</h2>
+        <label>Rate Service (1-5):</label>
+        <select id="rating">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Poor</option>
+        </select><label>Comments:</label><textarea id="comments" rows="4"></textarea>
+        <button onclick="submitFeedback()">Submit Feedback</button>
+    </div>
+
+</div>
+
+<script>
+function nextStep(step) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step'+step).classList.add('active');
+
+    if(step === 5){
+        const name = document.getElementById('name').value;
+        const date = document.getElementById('pickupDate').value;
+        const time = document.getElementById('pickupTime').value;
+        const type = document.getElementById('wasteType').value;
+        const quantity = document.getElementById('quantity').value;
+        const method = document.getElementById('paymentMethod').value;
+        document.getElementById('confirmationText').innerHTML = `
+        Thank you name!<br>
+        Your{quantity}kg of type waste is scheduled for pickup on{date} at time.<br>
+        Payment Method:{method}<br>
+        You will receive updates via SMS/app.`;
+    }
+}
+
+function submitFeedback(){
+    const rating = document.getElementById('rating').value;
+    const comments = document.getElementById('comments').value;
+    alert(`Thank you for your feedback! Rating: rating, Comments: "{comments}"`);
+    location.reload(); // Reset form
+}
+</script>
+</body>
+</html><style>body{
+  background-color:orange;
+}</style>
